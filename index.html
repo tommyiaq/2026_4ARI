@@ -9,6 +9,7 @@
 body{overflow:hidden;height:100vh;background:linear-gradient(180deg,#02111f,#062b4f,#0b3d2e);font-family:Arial,sans-serif}
 .sky{position:fixed;inset:0}
 .title{position:absolute;top:30px;width:100%;text-align:center;color:white;font-size:4rem;font-weight:bold;text-shadow:0 0 20px gold,0 0 40px red;z-index:10;animation:pulse 2s infinite}
+.wishes{position:absolute;top:130px;width:100%;text-align:center;color:white;font-size:2rem;font-weight:bold;text-shadow:0 0 15px gold,0 0 30px red;z-index:10}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .star,.snow{position:absolute;border-radius:50%}
 .tree{position:absolute;bottom:0;width:0;height:0;border-left:50px solid transparent;border-right:50px solid transparent;border-bottom:120px solid #0f8f3d}
@@ -21,6 +22,7 @@ body{overflow:hidden;height:100vh;background:linear-gradient(180deg,#02111f,#062
 <body>
 <div class="sky"></div>
 <div class="title">🎄 Il Natale di Tuta 🎄</div>
+<div class="wishes">Auguri ad Andrea Sardelli! 🎁</div>
 <div class="ground"></div>
 <script>
 const sky=document.querySelector('.sky');
