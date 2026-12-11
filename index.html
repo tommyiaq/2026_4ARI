@@ -32,7 +32,7 @@ body{overflow:hidden;height:100vh;background:#000;font-family:Arial,sans-serif}
 <div class="sky"></div>
 <div class="title">🎄 Il Natale di Tuta 🎄</div>
 <div class="wishes">Auguri ad Andrea Sardelli! 🎁</div>
-<button class="music-toggle" type="button" aria-label="Attiva musica" aria-pressed="false">
+<button class="music-toggle" type="button" aria-label="Spegni musica" aria-pressed="true">
  <svg viewBox="0 0 24 24" aria-hidden="true">
   <path d="M4 10v4h4l5 4V6l-5 4H4z" fill="currentColor" stroke="none"/>
   <g class="music-waves"><path d="M16 9a5 5 0 0 1 0 6"/><path d="M18.5 6.5a9 9 0 0 1 0 11"/></g>
@@ -54,7 +54,10 @@ function updateMusicToggle(isPlaying){
 }
 music.addEventListener('play',()=>updateMusicToggle(true));
 music.addEventListener('pause',()=>updateMusicToggle(false));
-updateMusicToggle(!music.paused);
+music.play().catch(error=>{
+ updateMusicToggle(false);
+ console.warn('Riproduzione automatica non riuscita:',error);
+});
 musicToggle.addEventListener('click',()=>{
  if(music.paused){
   music.play().catch(error=>{
