@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il Natale di Tuta</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden;height:100vh;background:linear-gradient(180deg,#02111f,#062b4f,#0b3d2e);font-family:Arial,sans-serif}
+.sky{position:fixed;inset:0}
+.title{position:absolute;top:30px;width:100%;text-align:center;color:white;font-size:4rem;font-weight:bold;text-shadow:0 0 20px gold,0 0 40px red;z-index:10;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.star,.snow{position:absolute;border-radius:50%}
+.tree{position:absolute;bottom:0;width:0;height:0;border-left:50px solid transparent;border-right:50px solid transparent;border-bottom:120px solid #0f8f3d}
+.tree:before{content:'';position:absolute;left:-40px;top:35px;border-left:40px solid transparent;border-right:40px solid transparent;border-bottom:90px solid #13a848}
+.tree:after{content:'';position:absolute;left:-8px;top:120px;width:16px;height:30px;background:#6b3e26}
+.ground{position:absolute;bottom:0;width:100%;height:80px;background:white}
+@keyframes twinkle{50%{opacity:.2;transform:scale(.5)}}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="title">🎄 Il Natale di Tuta 🎄</div>
+<div class="ground"></div>
+<script>
+const sky=document.querySelector('.sky');
+for(let i=0;i<150;i++){
+ const s=document.createElement('div');
+ s.className='star';
+ const size=Math.random()*6+2;
+ s.style.width=size+'px';
+ s.style.height=size+'px';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.background=`hsl(${Math.random()*360},100%,75%)`;
+ s.style.boxShadow=`0 0 15px hsl(${Math.random()*360},100%,70%)`;
+ s.style.animation=`twinkle ${1+Math.random()*3}s infinite`;
+ sky.appendChild(s);
+}
+for(let i=0;i<120;i++){
+ const n=document.createElement('div');
+ n.className='snow';
+ const size=Math.random()*5+2;
+ n.style.width=size+'px';
+ n.style.height=size+'px';
+ n.style.background='white';
+ n.style.left=Math.random()*100+'%';
+ n.style.top='-10px';
+ sky.appendChild(n);
+ let y=Math.random()*window.innerHeight;
+ let speed=0.5+Math.random()*2;
+ function fall(){y+=speed;if(y>window.innerHeight)y=-10;n.style.transform=`translateY(${y}px)`;requestAnimationFrame(fall)}
+ fall();
+}
+for(let i=0;i<9;i++){
+ const t=document.createElement('div');
+ t.className='tree';
+ t.style.left=(i*12+3)+'%';
+ t.style.transform=`scale(${0.8+Math.random()*0.9})`;
+ document.body.appendChild(t);
+}
+setInterval(()=>{
+ document.body.style.background=`linear-gradient(180deg,hsl(${Math.random()*360},60%,12%),hsl(${Math.random()*360},70%,20%),hsl(${Math.random()*360},60%,18%))`;
+},3000);
+</script>
+</body>
+</html>
